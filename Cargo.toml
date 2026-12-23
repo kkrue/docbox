@@ -1,0 +1,55 @@
+[package]
+name = "docbox"
+version = "0.1.0"
+license = "MIT"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "fs"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "gzip"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+anyhow = "1"
+base64 = "0.22"
+sha2 = "0.10"
+chrono = "0.4"
+# Finds the paper on the glass and cuts it out (a separate project).
+flatterscan = { git = "https://github.com/kkrue/flatterscan", tag = "v0.1.1" }
+lopdf = { version = "0.36", default-features = false }
+dirs = "6"
+keyring = { version = "3", features = ["apple-native", "windows-native", "sync-secret-service", "vendored"] }
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow", "persistence", "x11", "wayland"] }
+rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "tokio"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6"
+objc2-core-foundation = { version = "0.3", default-features = false, features = ["std", "CFRunLoop", "block2"] }
+
+# Finds scanners on the network. (A Mac has its own tool for it.)
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+mdns-sd = "0.13"
+
+# Word, OpenDocument and PDF text, where there are no Apple tools for it. (Also built for the tests.)
+[target.'cfg(windows)'.dependencies]
+zip = { version = "2", default-features = false, features = ["deflate"] }
+cfb = "0.10"
+quick-xml = "0.36"
+pdf-extract = "0.9"
+windows = { version = "0.61", features = [
+    "Data_Pdf", "Foundation", "Foundation_Collections", "Globalization", "Graphics_Imaging", "Media_Ocr", "Storage", "Storage_Streams", "UI",
+    "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Storage_FileSystem", "Win32_System_Com", "Win32_UI_Shell", "Win32_UI_Shell_Common", "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+zip = { version = "2", default-features = false, features = ["deflate"] }
+cfb = "0.10"
+quick-xml = "0.36"
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = 3

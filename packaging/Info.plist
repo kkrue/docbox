@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key><string>DocBox</string>
+    <key>CFBundleDisplayName</key><string>DocBox</string>
+    <key>CFBundleIdentifier</key><string>com.kurtkrueger.docbox</string>
+    <key>CFBundleExecutable</key><string>docbox</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>0.1.0</string>
+    <key>CFBundleVersion</key><string>0.1.0</string>
+    <key>LSMinimumSystemVersion</key><string>13.0</string>
+    <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
+    <key>NSLocalNetworkUsageDescription</key><string>DocBox uses the local network to find your scanner and scan from it.</string>
+    <key>NSBonjourServices</key><array><string>_uscan._tcp</string></array>
+    <key>NSHighResolutionCapable</key><true/>
+</dict>
+</plist>
