@@ -22,6 +22,6 @@
   start-up run `docbox-helper warmup`; a slow first read after an install is not a hang.
 - docbox-helper `orient` (direction of the text lines) runs on scanned pages only. Turns are kept beside waiting pages
   as .turn files and written as /Rotate in the PDF. file_hash stays the original's.
-- FlatterScan finds the paper (find_page) and cuts it out (cut_page); crop.rs is the crop box, pages.rs takes filed scans apart.
+- FlatterScan finds the paper (find_edges) and cuts it out (cut_page); crop.rs is the crop box, pages.rs takes filed scans apart.
 - Some server names only resolve through the router, not over a VPN, so the .local name is tried too.
 - Files waiting for the library or the AI are remembered in waiting.json, so quitting doesn't lose track of them.

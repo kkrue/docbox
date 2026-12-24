@@ -1177,7 +1177,7 @@ dependencies = [
 [[package]]
 name = "flatterscan"
 version = "0.1.0"
-source = "git+https://github.com/kkrue/flatterscan?tag=v0.1.1#327255a35ee1b4c1d461c0cf406a6e5756b4c348"
+source = "git+https://github.com/kkrue/flatterscan?tag=v0.1.2#501ea327622064ec72e0e4415d16ae2e5acd203a"
 dependencies = [
  "anyhow",
  "image",

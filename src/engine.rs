@@ -1265,7 +1265,7 @@ pub fn paper_on(p: &Path) -> Option<PageBox> {
     let data = std::fs::read(p).ok()?;
     let dpi = crate::scanner::jpeg_info(&data).ok()?.dpi;
     let img = image::load_from_memory_with_format(&data, image::ImageFormat::Jpeg).ok()?.to_rgb8();
-    flatterscan::find_page(&img, Some(dpi as f32))
+    flatterscan::find_edges(&img, Some(dpi as f32))
 }
 
 /// Cut a waiting page to its box. Safe to stop anywhere and do again: the box

@@ -16,7 +16,7 @@ base64 = "0.22"
 sha2 = "0.10"
 chrono = "0.4"
 # Finds the paper on the glass and cuts it out (a separate project).
-flatterscan = { git = "https://github.com/kkrue/flatterscan", tag = "v0.1.1" }
+flatterscan = { git = "https://github.com/kkrue/flatterscan", tag = "v0.1.2" }
 lopdf = { version = "0.36", default-features = false }
 dirs = "6"
 keyring = { version = "3", features = ["apple-native", "windows-native", "sync-secret-service", "vendored"] }
